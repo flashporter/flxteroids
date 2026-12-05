@@ -1,0 +1,11 @@
+{
+  "why": "the game's texts name keyboard keys or the mouse; on the console they name its buttons (port.json keys). ADAPTATION: the console has no keyboard and no mouse.",
+  "code": [
+    {
+      "was": "click to play",
+      "now": "press A to play",
+      "in": "MenuState",
+      "why": "the mouse button is A"
+    }
+  ]
+}
