@@ -1,4 +1,4 @@
-/* FlxTeroids: the lower screen and the 3D depth of the hand port (game/port.c).
+/* FlxTeroids: the lower screen and the 3D depth (platform/flash/port_hooks.h).
    ADAPTATION: Flash has no second screen and no stereo picture; the left eye is the original frame. */
 #include "platform/flash/port_hooks.h"
 
