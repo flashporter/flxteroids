@@ -51,17 +51,17 @@ void PlayState_create(PlayState *self)
 		FlxGroup_add((FlxGroup *)self, (FlxBasic *)sprite);
 	}
 	/* Initialize the list of asteroids, and generate a few right off the bat */
-	AS3_STORE_WB(FlxGroup *, self->asteroids, FlxGroup_new(0));
+	AS3_STORE_FIELD(FlxGroup *, self, self->asteroids, FlxGroup_new(0));
 	FlxGroup_add((FlxGroup *)self, (FlxBasic *)self->asteroids);
 	PlayState_spawnAsteroid((PlayState *)self);
 	PlayState_spawnAsteroid((PlayState *)self);
 	PlayState_spawnAsteroid((PlayState *)self);
 	/* Initialize the playerShip and add it to the layer */
-	AS3_STORE_WB(PlayerShip *, self->playerShip, PlayerShip_new());
+	AS3_STORE_FIELD(PlayerShip *, self, self->playerShip, PlayerShip_new());
 	FlxGroup_add((FlxGroup *)self, (FlxBasic *)self->playerShip);
 	/* Then instantiate the bullets you fire at your enemies. */
 	numBullets = 32;
-	AS3_STORE_WB(FlxGroup *, self->bullets, FlxGroup_new(numBullets));
+	AS3_STORE_FIELD(FlxGroup *, self, self->bullets, FlxGroup_new(numBullets));
 	for (_t3 = 0, i = AS3_UINT(_t3), _t3; i < numBullets; i++) {
 		/* Instantiate a new 2x8 generic sprite offscreen */
 		sprite = (FlxSprite *)WrapSprite_new((-100), (-100), NULL);
