@@ -34,13 +34,15 @@ void MenuState_ctor(MenuState *self)
 void MenuState_create(MenuState *self)
 {
 	FlxText *t = NULL;
+	Number _t1;
+	uint32_t _t2;
 	AS3_SELF(self);
 	/* A couple of simple text fields */
 	t = FlxText_new(0, (((Number)FlxG_height / 2) - 20), FlxG_width, "FlxTeroids", true);
 	FlxText_set_size(t, 32);
 	FlxText_set_alignment(t, "center");
 	FlxGroup_add((FlxGroup *)self, (FlxBasic *)t);
-	t = FlxText_new(0, (Number)(((int64_t)FlxG_height - 30)), FlxG_width, "press A to play", true);
+	t = (_t1 = (Number)(((int64_t)FlxG_height - 30)), _t2 = FlxG_width, FlxText_new(0, _t1, _t2, NativeText_lang("MenuState.create#3", "click to play"), true));
 	FlxText_set_size(t, 16);
 	FlxText_set_alignment(t, "center");
 	FlxGroup_add((FlxGroup *)self, (FlxBasic *)t);
