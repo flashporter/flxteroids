@@ -17,16 +17,45 @@ static const GameVT WrapSprite_gvt = {
 	.FlxSprite_set_color = (void *)FlxSprite_set_color,
 	.FlxSprite_calcFrame = (void *)FlxSprite_calcFrame,
 };
+static const As3GcRef WrapSprite_gcRefs[] = {
+	{(uint16_t)offsetof(WrapSprite, cameras), 0},
+	{(uint16_t)offsetof(WrapSprite, velocity), 0},
+	{(uint16_t)offsetof(WrapSprite, acceleration), 0},
+	{(uint16_t)offsetof(WrapSprite, drag), 0},
+	{(uint16_t)offsetof(WrapSprite, maxVelocity), 0},
+	{(uint16_t)offsetof(WrapSprite, scrollFactor), 0},
+	{(uint16_t)offsetof(WrapSprite, _point), 0},
+	{(uint16_t)offsetof(WrapSprite, _rect), 0},
+	{(uint16_t)offsetof(WrapSprite, last), 0},
+	{(uint16_t)offsetof(WrapSprite, path), 0},
+	{(uint16_t)offsetof(WrapSprite, origin), 0},
+	{(uint16_t)offsetof(WrapSprite, offset), 0},
+	{(uint16_t)offsetof(WrapSprite, scale), 0},
+	{(uint16_t)offsetof(WrapSprite, blend), 0},
+	{(uint16_t)offsetof(WrapSprite, framePixels), 0},
+	{(uint16_t)offsetof(WrapSprite, _animations), 0},
+	{(uint16_t)offsetof(WrapSprite, _curAnim), 0},
+	{(uint16_t)offsetof(WrapSprite, _callback), 1},
+	{(uint16_t)offsetof(WrapSprite, _pixels), 0},
+	{(uint16_t)offsetof(WrapSprite, _flashPoint), 0},
+	{(uint16_t)offsetof(WrapSprite, _flashRect), 0},
+	{(uint16_t)offsetof(WrapSprite, _flashRect2), 0},
+	{(uint16_t)offsetof(WrapSprite, _flashPointZero), 0},
+	{(uint16_t)offsetof(WrapSprite, _colorTransform), 0},
+	{(uint16_t)offsetof(WrapSprite, _matrix), 0},
+};
 const As3Class WrapSprite_class = {
 	"WrapSprite", &FlxSprite_class, NULL,
 	.gvt = &WrapSprite_gvt,
+	.gcRefs = WrapSprite_gcRefs,
+	.gcRefCount = 25,
 };
 
 WrapSprite *WrapSprite_new(int32_t X, int32_t Y, const void *Graphic)
 {
 	if (!WrapSprite_inited)
 		WrapSprite_static_init();
-	WrapSprite *self = as3_alloc_obj(sizeof *self);
+	WrapSprite *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &WrapSprite_class;
 	self->x = NAN;
 	self->y = NAN;

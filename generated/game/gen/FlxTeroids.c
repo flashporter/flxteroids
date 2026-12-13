@@ -14,6 +14,8 @@ static const GameVT FlxTeroids_gvt = {
 	.DisplayObject_set_width = (void *)DisplayObject_set_width,
 	.DisplayObject_get_height = (void *)DisplayObject_get_height,
 	.DisplayObject_set_height = (void *)DisplayObject_set_height,
+	.DisplayObject_contentHitTest = (void *)Sprite_contentHitTest,
+	.DisplayObject_hitTestLocal = (void *)DisplayObjectContainer_hitTestLocal,
 	.DisplayObject_hitTestPoint = (void *)DisplayObjectContainer_hitTestPoint,
 	.DisplayObject_renderTree = (void *)DisplayObjectContainer_renderTree,
 	.DisplayObject_contentCacheKey = (void *)Sprite_contentCacheKey,
@@ -26,16 +28,53 @@ static const GameVT FlxTeroids_gvt = {
 	.IEventDispatcher_hasEventListener = (void *)EventDispatcher_hasEventListener,
 	.IEventDispatcher_willTrigger = (void *)EventDispatcher_willTrigger,
 };
+static const As3GcRef FlxTeroids_gcRefs[] = {
+	{(uint16_t)offsetof(FlxTeroids, _listeners), 1},
+	{(uint16_t)offsetof(FlxTeroids, _dispatchTarget), 1},
+	{(uint16_t)offsetof(FlxTeroids, name), 0},
+	{(uint16_t)offsetof(FlxTeroids, _mask), 0},
+	{(uint16_t)offsetof(FlxTeroids, _maskOwner), 0},
+	{(uint16_t)offsetof(FlxTeroids, _parent), 0},
+	{(uint16_t)offsetof(FlxTeroids, loadedBy), 0},
+	{(uint16_t)offsetof(FlxTeroids, blendMode), 0},
+	{(uint16_t)offsetof(FlxTeroids, filters), 0},
+	{(uint16_t)offsetof(FlxTeroids, scrollRect), 0},
+	{(uint16_t)offsetof(FlxTeroids, opaqueBackground), 1},
+	{(uint16_t)offsetof(FlxTeroids, accessibilityProperties), 1},
+	{(uint16_t)offsetof(FlxTeroids, scale9Grid), 0},
+	{(uint16_t)offsetof(FlxTeroids, _cacheBd), 0},
+	{(uint16_t)offsetof(FlxTeroids, _cacheM), 0},
+	{(uint16_t)offsetof(FlxTeroids, _ct), 0},
+	{(uint16_t)offsetof(FlxTeroids, focusRect), 1},
+	{(uint16_t)offsetof(FlxTeroids, contextMenu), 1},
+	{(uint16_t)offsetof(FlxTeroids, _children), 0},
+	{(uint16_t)offsetof(FlxTeroids, hitArea), 0},
+	{(uint16_t)offsetof(FlxTeroids, soundTransform), 1},
+	{(uint16_t)offsetof(FlxTeroids, _graphics), 0},
+	{(uint16_t)offsetof(FlxTeroids, _state), 0},
+	{(uint16_t)offsetof(FlxTeroids, _mouse), 0},
+	{(uint16_t)offsetof(FlxTeroids, _iState), 0},
+	{(uint16_t)offsetof(FlxTeroids, _requestedState), 0},
+	{(uint16_t)offsetof(FlxTeroids, _focus), 0},
+	{(uint16_t)offsetof(FlxTeroids, _soundTray), 0},
+	{(uint16_t)offsetof(FlxTeroids, _soundTrayBars), 0},
+	{(uint16_t)offsetof(FlxTeroids, _debugger), 0},
+	{(uint16_t)offsetof(FlxTeroids, _replay), 0},
+	{(uint16_t)offsetof(FlxTeroids, _replayCancelKeys), 0},
+	{(uint16_t)offsetof(FlxTeroids, _replayCallback), 1},
+};
 const As3Class FlxTeroids_class = {
 	"FlxTeroids", &FlxGame_class, (void *(*)(void))FlxTeroids_new,
 	.gvt = &FlxTeroids_gvt,
+	.gcRefs = FlxTeroids_gcRefs,
+	.gcRefCount = 33,
 };
 
 FlxTeroids *FlxTeroids_new(void)
 {
 	if (!FlxTeroids_inited)
 		FlxTeroids_static_init();
-	FlxTeroids *self = as3_alloc_obj(sizeof *self);
+	FlxTeroids *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &FlxTeroids_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	DisplayObject_fields((DisplayObject *)self);

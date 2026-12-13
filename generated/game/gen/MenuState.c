@@ -11,14 +11,21 @@ static const GameVT MenuState_gvt = {
 	.FlxBasic_kill = (void *)FlxGroup_kill,
 	.FlxState_create = (void *)MenuState_create,
 };
+static const As3GcRef MenuState_gcRefs[] = {
+	{(uint16_t)offsetof(MenuState, cameras), 0},
+	{(uint16_t)offsetof(MenuState, members), 0},
+	{(uint16_t)offsetof(MenuState, _sortIndex), 0},
+};
 const As3Class MenuState_class = {
 	"MenuState", &FlxState_class, (void *(*)(void))MenuState_new,
 	.gvt = &MenuState_gvt,
+	.gcRefs = MenuState_gcRefs,
+	.gcRefCount = 3,
 };
 
 MenuState *MenuState_new(void)
 {
-	MenuState *self = as3_alloc_obj(sizeof *self);
+	MenuState *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &MenuState_class;
 	self->length = NAN;
 	MenuState_ctor(self);

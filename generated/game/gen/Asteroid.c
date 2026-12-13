@@ -20,16 +20,45 @@ static const GameVT Asteroid_gvt = {
 	.FlxSprite_set_color = (void *)FlxSprite_set_color,
 	.FlxSprite_calcFrame = (void *)FlxSprite_calcFrame,
 };
+static const As3GcRef Asteroid_gcRefs[] = {
+	{(uint16_t)offsetof(Asteroid, cameras), 0},
+	{(uint16_t)offsetof(Asteroid, velocity), 0},
+	{(uint16_t)offsetof(Asteroid, acceleration), 0},
+	{(uint16_t)offsetof(Asteroid, drag), 0},
+	{(uint16_t)offsetof(Asteroid, maxVelocity), 0},
+	{(uint16_t)offsetof(Asteroid, scrollFactor), 0},
+	{(uint16_t)offsetof(Asteroid, _point), 0},
+	{(uint16_t)offsetof(Asteroid, _rect), 0},
+	{(uint16_t)offsetof(Asteroid, last), 0},
+	{(uint16_t)offsetof(Asteroid, path), 0},
+	{(uint16_t)offsetof(Asteroid, origin), 0},
+	{(uint16_t)offsetof(Asteroid, offset), 0},
+	{(uint16_t)offsetof(Asteroid, scale), 0},
+	{(uint16_t)offsetof(Asteroid, blend), 0},
+	{(uint16_t)offsetof(Asteroid, framePixels), 0},
+	{(uint16_t)offsetof(Asteroid, _animations), 0},
+	{(uint16_t)offsetof(Asteroid, _curAnim), 0},
+	{(uint16_t)offsetof(Asteroid, _callback), 1},
+	{(uint16_t)offsetof(Asteroid, _pixels), 0},
+	{(uint16_t)offsetof(Asteroid, _flashPoint), 0},
+	{(uint16_t)offsetof(Asteroid, _flashRect), 0},
+	{(uint16_t)offsetof(Asteroid, _flashRect2), 0},
+	{(uint16_t)offsetof(Asteroid, _flashPointZero), 0},
+	{(uint16_t)offsetof(Asteroid, _colorTransform), 0},
+	{(uint16_t)offsetof(Asteroid, _matrix), 0},
+};
 const As3Class Asteroid_class = {
 	"Asteroid", &WrapSprite_class, (void *(*)(void))Asteroid_new,
 	.gvt = &Asteroid_gvt,
+	.gcRefs = Asteroid_gcRefs,
+	.gcRefCount = 25,
 };
 
 Asteroid *Asteroid_new(void)
 {
 	if (!Asteroid_inited)
 		Asteroid_static_init();
-	Asteroid *self = as3_alloc_obj(sizeof *self);
+	Asteroid *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Asteroid_class;
 	self->x = NAN;
 	self->y = NAN;
