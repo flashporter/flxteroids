@@ -99,11 +99,17 @@ Asteroid *Asteroid_create(Asteroid *self, int32_t X, int32_t Y, Number VelocityX
 {
 	int32_t initial_velocity = 0;
 	Number _t1;
-	Number _t2;
+	FlxPoint *_t2;
 	Number _t3;
-	Number _t4;
+	FlxPoint *_t4;
 	Number _t5;
-	Number _t6;
+	FlxPoint *_t6;
+	FlxPoint *_t7;
+	Number _t8;
+	FlxPoint *_t9;
+	Number _t10;
+	FlxPoint *_t11;
+	Number _t12;
 	AS3_SELF(self);
 	/* This function can be used to reset or revive an asteroid too, so flip all these flags back on */
 	self->exists = true;
@@ -142,29 +148,29 @@ Asteroid *Asteroid_create(Asteroid *self, int32_t X, int32_t Y, Number VelocityX
 		if (FlxG_random() < 0.5) {
 			/* Appears on the left */
 			self->x = ((-64) + AS3_NN(FlxPoint *, self->offset)->x);
-			AS3_NN(FlxPoint *, self->velocity)->x = (_t2 = ((Number)initial_velocity / 2), (_t2 + (FlxG_random() * initial_velocity)));
+			_t2 = self->velocity, AS3_NN(FlxPoint *, _t2)->x = (_t3 = ((Number)initial_velocity / 2), (_t3 + (FlxG_random() * initial_velocity)));
 		} else {
 			/* Appears on the right */
 			self->x = (FlxG_width + AS3_NN(FlxPoint *, self->offset)->x);
-			AS3_NN(FlxPoint *, self->velocity)->x = (_t3 = ((Number)(-(Number)initial_velocity) / 2), (_t3 - (FlxG_random() * initial_velocity)));
+			_t4 = self->velocity, AS3_NN(FlxPoint *, _t4)->x = (_t5 = ((Number)(-(Number)initial_velocity) / 2), (_t5 - (FlxG_random() * initial_velocity)));
 		}
 		self->y = (FlxG_random() * ((FlxG_height - self->height)));
-		AS3_NN(FlxPoint *, self->velocity)->y = (((FlxG_random() * initial_velocity) * 2) - initial_velocity);
+		_t6 = self->velocity, AS3_NN(FlxPoint *, _t6)->y = (((FlxG_random() * initial_velocity) * 2) - initial_velocity);
 	} else {
 		/* Appearing on top or bottom */
 		if (FlxG_random() < 0.5) {
 			/* Appears above */
 			self->y = ((-64) + AS3_NN(FlxPoint *, self->offset)->y);
-			AS3_NN(FlxPoint *, self->velocity)->y = (_t4 = ((Number)initial_velocity / 2), (_t4 + (FlxG_random() * initial_velocity)));
+			_t7 = self->velocity, AS3_NN(FlxPoint *, _t7)->y = (_t8 = ((Number)initial_velocity / 2), (_t8 + (FlxG_random() * initial_velocity)));
 		} else {
 			/* Appears below */
 			self->y = (FlxG_height + AS3_NN(FlxPoint *, self->offset)->y);
-			AS3_NN(FlxPoint *, self->velocity)->y = (_t5 = ((Number)(-(Number)initial_velocity) / 2), (_t5 + (FlxG_random() * initial_velocity)));
+			_t9 = self->velocity, AS3_NN(FlxPoint *, _t9)->y = (_t10 = ((Number)(-(Number)initial_velocity) / 2), (_t10 + (FlxG_random() * initial_velocity)));
 		}
 		self->x = (FlxG_random() * ((FlxG_width - self->width)));
-		AS3_NN(FlxPoint *, self->velocity)->x = (((FlxG_random() * initial_velocity) * 2) - initial_velocity);
+		_t11 = self->velocity, AS3_NN(FlxPoint *, _t11)->x = (((FlxG_random() * initial_velocity) * 2) - initial_velocity);
 	}
-	self->angularVelocity = ((_t6 = FlxU_abs(AS3_NN(FlxPoint *, self->velocity)->x), (_t6 + FlxU_abs(AS3_NN(FlxPoint *, self->velocity)->y))));
+	self->angularVelocity = ((_t12 = FlxU_abs(AS3_NN(FlxPoint *, self->velocity)->x), (_t12 + FlxU_abs(AS3_NN(FlxPoint *, self->velocity)->y))));
 	return self;
 	return NULL;
 }
@@ -194,8 +200,6 @@ void Asteroid_kill(Asteroid *self)
 	Number avx = NAN;
 	Number avy = NAN;
 	Asteroid *asteroid = NULL;
-	Number _t1;
-	Number _t2;
 	AS3_SELF(self);
 	/* Default kill behavior - sets exists to false, and dead to true (useful for complex animations) */
 	SUPER(FlxBasic_kill((FlxBasic *)self));
@@ -208,10 +212,10 @@ void Asteroid_kill(Asteroid *self)
 	/* Need to figure out what size of chunk to show */
 	if ((int64_t)self->frameWidth >= (int64_t)64) {
 		size = Asteroid_ImgMedium;
-		_t1 = ((Number)initial_velocity * 2), initial_velocity = AS3_INT(_t1), _t1;
+		initial_velocity = AS3_INT(((Number)initial_velocity * 2));
 	} else {
 		size = Asteroid_ImgSmall;
-		_t2 = ((Number)initial_velocity * 3), initial_velocity = AS3_INT(_t2), _t2;
+		initial_velocity = AS3_INT(((Number)initial_velocity * 3));
 	}
 	/* Figure out how many chunks to generate */
 	numChunks = AS3_INT((2 + (FlxG_random() * 3)));

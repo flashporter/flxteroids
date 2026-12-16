@@ -1,5 +1,5 @@
 as2c report
-classes written: 128
+classes written: 135
 parse errors: 0
 
 classes not linked (nothing the document classes reach names them; the Flash compiler leaves them out): 150
@@ -29,7 +29,6 @@ classes not linked (nothing the document classes reach names them; the Flash com
   DefinitionError
   DisplacementMapFilter
   DropShadowFilter
-  EOFError
   ElementFormat
   Endian
   EvalError
@@ -54,7 +53,6 @@ classes not linked (nothing the document classes reach names them; the Flash com
   GradientType
   GraphicsTrianglePath
   HTTPStatusEvent
-  IOError
   IllegalOperationError
   InterpolationMethod
   InvalidSWFError
@@ -79,6 +77,7 @@ classes not linked (nothing the document classes reach names them; the Flash com
   ObjectEncoding
   Orientation3D
   PixelSnapping
+  PngDecoder
   ProgressEvent
   QName
   ScriptTimeoutError
@@ -102,6 +101,7 @@ classes not linked (nothing the document classes reach names them; the Flash com
   SwfCharacter
   SwfChunk
   SwfClip
+  SwfHeader
   SwfLive
   SwfPlace
   SwfShape
@@ -170,5 +170,5 @@ texts by id (port/lang): 1 of 1 named ids are in the code
 
 engine functions that are called but not declared in the engine headers: 0
 
-member names used on untyped values (dyn_get/dyn_set/dyn_call): 112
-  A ALT ANY B BACKSLASH BACKSPACE CAPSLOCK COMMA CONTROL D DELETE DOWN EIGHT END ENTER ESCAPE F FIVE FOUR HOME INSERT L LBRACKET LEFT MINUS NINE NUMPADEIGHT NUMPADFIVE NUMPADFOUR NUMPADMINUS NUMPADNINE NUMPADONE NUMPADPERIOD NUMPADPLUS NUMPADSEVEN NUMPADSIX NUMPADSLASH NUMPADTHREE NUMPADTWO NUMPADZERO ONE PAGEDOWN PAGEUP PERIOD PLUS QUOTE R RBRACKET RIGHT SEMICOLON SEVEN SHIFT SIX SLASH SPACE T TAB THREE TWO UP Z ZERO alpha apply artist auto bitmapData cancel clear close code connect current enterFrame id3 index init input keyDown last left length log m mouseDown mouseMove mouseUp mute name object open render resize right round save screen scroll slice solid songName sound split timer unload value volume w watch width x y
+member names used on untyped values (dyn_get/dyn_set/dyn_call): 118
+  A ALT ANY B BACKSLASH BACKSPACE CAPSLOCK COMMA CONTROL D DELETE DOWN EIGHT END ENTER ESCAPE F FIVE FOUR HOME INSERT L LBRACKET LEFT MINUS NINE NUMPADEIGHT NUMPADFIVE NUMPADFOUR NUMPADMINUS NUMPADNINE NUMPADONE NUMPADPERIOD NUMPADPLUS NUMPADSEVEN NUMPADSIX NUMPADSLASH NUMPADTHREE NUMPADTWO NUMPADZERO ONE PAGEDOWN PAGEUP PERIOD PLUS QUOTE R RBRACKET RIGHT SEMICOLON SEVEN SHIFT SIX SLASH SPACE T TAB THREE TWO UP Z ZERO align alpha apply artist auto bitmapData cancel clear close code color connect current enterFrame font id3 indent index init input keyDown last leading left length log m mouseDown mouseMove mouseUp mute name object open render resize right round save screen scroll size solid songName sound split target timer unload value volume w watch width x y
