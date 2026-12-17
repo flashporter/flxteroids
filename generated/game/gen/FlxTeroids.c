@@ -43,6 +43,7 @@ static const As3GcRef FlxTeroids_gcRefs[] = {
 	{(uint16_t)offsetof(FlxTeroids, opaqueBackground), 1},
 	{(uint16_t)offsetof(FlxTeroids, accessibilityProperties), 1},
 	{(uint16_t)offsetof(FlxTeroids, scale9Grid), 0},
+	{(uint16_t)offsetof(FlxTeroids, _clipBd), 0},
 	{(uint16_t)offsetof(FlxTeroids, _cacheBd), 0},
 	{(uint16_t)offsetof(FlxTeroids, _ct), 0},
 	{(uint16_t)offsetof(FlxTeroids, focusRect), 1},
@@ -67,7 +68,7 @@ const As3Class FlxTeroids_class = {
 	"FlxTeroids", &FlxGame_class, (void *(*)(void))FlxTeroids_new,
 	.gvt = &FlxTeroids_gvt,
 	.gcRefs = FlxTeroids_gcRefs,
-	.gcRefCount = 32,
+	.gcRefCount = 33,
 };
 
 FlxTeroids *FlxTeroids_new(void)
